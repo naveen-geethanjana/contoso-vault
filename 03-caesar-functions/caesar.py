@@ -1,22 +1,23 @@
 ALPHABET_SIZE: int = 26
 
 message: str = input("Message: ")
-key: int = int(input("Key: "))
+key: int = int(input("Key: ")) 
+
+def shift_char(charcter:str, key:int) -> str:
+    if "A" <= charcter <="Z":
+        shifted: int = ord(charcter) + key
+        if shifted > ord("Z"):
+            shifted -= ALPHABET_SIZE
+        shifted_character: str = chr(shifted)
+    else:
+        shifted_character = charcter
+    return shifted_character
 
 def encrypt(message:str, key:int) -> str:
     ciphertext: str = ""
     for character in message:
-        if "A" <= character <= "Z":
-            shifted: int = ord(character) + key
-            if shifted > ord("Z"):
-                shifted -= ALPHABET_SIZE
-                ciphertext += chr(shifted)
-            else:
-                ciphertext += character
+        ciphertext += shift_char(character, key)
     return ciphertext
 
-ciphertext: str = encrypt(message, key)
-print("Ciphertext:", ciphertext)
 
-plaintext:str = encrypt(ciphertext, -key)
-print("Plaintext", plaintext)
+print(shift_char("A", 3)) 
