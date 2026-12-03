@@ -8,6 +8,15 @@ def shift_char(charcter:str, key:int) -> str:
         shifted: int = ord(charcter) + key
         if shifted > ord("Z"):
             shifted -= ALPHABET_SIZE
+        elif shifted < ord("A"):
+            shifted += ALPHABET_SIZE
+        shifted_character: str = chr(shifted)
+    elif "a" <= charcter <="z":
+        shifted: int = ord(charcter) + key
+        if shifted > ord("z"):
+            shifted -= ALPHABET_SIZE
+        elif shifted < ord("a"):
+            shifted += ALPHABET_SIZE
         shifted_character: str = chr(shifted)
     else:
         shifted_character = charcter
@@ -19,5 +28,16 @@ def encrypt(message:str, key:int) -> str:
         ciphertext += shift_char(character, key)
     return ciphertext
 
+def decrypt(ciphertext:str, key:int) -> str:
+    plaintext: str = ""
+    for character in ciphertext:
+        plaintext += shift_char(character, -key)
+    return plaintext
 
-print(shift_char("A", 3)) 
+ciphertext = encrypt(message, key)
+plaintext = decrypt(ciphertext, key)
+
+# assert message == plaintext, "The encryption-decryption loop doesn't close."
+
+print("Ciphertext:", ciphertext)
+print("Plaintext:", plaintext)
