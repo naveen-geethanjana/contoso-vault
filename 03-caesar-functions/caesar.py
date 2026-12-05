@@ -31,13 +31,13 @@ def encrypt(message:str, key:int) -> str:
 def decrypt(ciphertext:str, key:int) -> str:
     plaintext: str = ""
     for character in ciphertext:
-        plaintext += shift_char(character, -key)
+        plaintext += encrypt(character, -key)
     return plaintext
 
-ciphertext = encrypt(message, key)
-plaintext = decrypt(ciphertext, key)
+ciphertext:str = encrypt(message, key)
+plaintext:str = decrypt(ciphertext, key)
 
-# assert message == plaintext, "The encryption-decryption loop doesn't close."
+assert message == plaintext, "The encryption-decryption loop doesn't close."
 
 print("Ciphertext:", ciphertext)
 print("Plaintext:", plaintext)
