@@ -3,34 +3,29 @@ ALPHABET_SIZE: int = 26
 
 # Get the message and encryption key
 message: str = input("Message: ")
-key: int = int(input("Key: ")) 
+key: int = int(input("Key: "))
 
 # Shift a single character by the given key value
-def shift_char(charcter:str, key:int) -> str:
+def shift_char(character: str, key: int) -> str:
+    if not character.isalpha():
+        return character
 
     # Shift uppercase letters within the alphabet
-    if "A" <= charcter <="Z":
-        shifted: int = ord(charcter) + key
-        if shifted > ord("Z"):
-            shifted -= ALPHABET_SIZE
-        elif shifted < ord("A"):
-            shifted += ALPHABET_SIZE
-        shifted_character: str = chr(shifted)
+    elif character.isupper():
+        position: int = ord(character) - ord("A")
+        shifted_position: int = (position + key) % ALPHABET_SIZE
+        shifted_character: str = chr(ord("A") + shifted_position)
+        return shifted_character
 
     # Shift lowercase letters withinthe alphabet    
-    elif "a" <= charcter <="z":
-        shifted: int = ord(charcter) + key
-        if shifted > ord("z"):
-            shifted -= ALPHABET_SIZE
-        elif shifted < ord("a"):
-            shifted += ALPHABET_SIZE
-        shifted_character: str = chr(shifted)
-    else:
-        shifted_character = charcter
-    return shifted_character
+    elif character.islower():
+        position: int = ord(character) - ord("a")
+        shifted_position: int = (position + key) % ALPHABET_SIZE
+        shifted_character: str = chr(ord("a") + shifted_position)
+        return shifted_character
 
 # Enctyption process
-def encrypt(message:str, key:int) -> str:
+def encrypt(message: str, key: int) -> str:
     ciphertext: str = ""
     for character in message:
         ciphertext += shift_char(character, key)
@@ -49,9 +44,10 @@ ciphertext:str = encrypt(message, key)
 # Decrypt the ciphertext
 plaintext:str = decrypt(ciphertext, key)
 
-# Verify decryption restores the original message
-assert message == plaintext, "The encryption-decryption loop doesn't close."
-
-# Display the encrypted message and decrypted ciphertext
+# Display themessage, key, encrypted message and decrypted ciphertext
+print("Message:", message, "Key:", key)
 print("Ciphertext:", ciphertext)
 print("Plaintext:", plaintext)
+
+# Verify decryption restores the original message
+assert message == plaintext, "The encryption-decryption loop doesn't close."
